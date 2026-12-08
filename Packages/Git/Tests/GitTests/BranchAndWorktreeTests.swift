@@ -259,7 +259,8 @@ struct BranchAndWorktreeTests {
         #expect(try await repository.worktrees().count == 1)
     }
 
-    @Test func watcherReportsWorkingTreeAndGitStateChanges() async throws {
+    @Test(FSEventsTestAvailability.requiresDelivery)
+    func watcherReportsWorkingTreeAndGitStateChanges() async throws {
         let test = try await TestRepository.make()
         defer { test.remove() }
         let repository = try await test.repository

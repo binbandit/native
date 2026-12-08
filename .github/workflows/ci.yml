@@ -123,7 +123,8 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           # Until the repo-wide formatting pass lands, lint only what this change touched.
-          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ]; then
+          # A force push's "before" commit may no longer be in the repository; compare to the parent.
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             BASE=$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)
           fi
           files=$(git diff --name-only --diff-filter=ACMR "$BASE" HEAD -- '*.swift')
