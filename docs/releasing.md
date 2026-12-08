@@ -342,7 +342,7 @@ as Sparkle ships them, and notarization refuses ad hoc code), then the framework
 notarizes and staples it (notarytool reports a rejection without failing, so `release.sh` reads the
 verdict and prints Apple's log when it isn't Accepted) → packs the update archive (`.tar.xz`, "The
 update archive") and checks the app unpacked from it → packs the first-install ZIP
-with `ditto` → builds a signed, notarized, stapled DMG, kept
+with `ditto` → builds a signed, notarized, stapled DMG (LZMA, `ULMO`), kept
 locally (the app, an Applications link and `LICENSE.md`; the app also carries `LICENSE.md` in its
 resources) → checks sizes, and that the terminal and script runtime are in the app (`size-check.sh`) → drafts
 notes → runs `generate_appcast` on the archive, the published feed (so earlier items and the other

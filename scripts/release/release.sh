@@ -255,7 +255,9 @@ if [ "$make_dmg" = 1 ]; then
     run ln -s /Applications "$staging/Applications"
     # The app carries LICENSE.md in its resources; the disk image shows it beside the app too.
     run cp LICENSE.md "$staging/LICENSE.md"
-    run hdiutil create -quiet -volname "$product" -srcfolder "$staging" -ov -format ULFO "$output/$dmg_name"
+    # LZMA (ULMO) makes the image about a fifth smaller than LZFSE and leaves room for the megabyte or so
+    # it varies between CI builds of the same app; macOS has opened it since 10.15.
+    run hdiutil create -quiet -volname "$product" -srcfolder "$staging" -ov -format ULMO "$output/$dmg_name"
     run rm -rf "$staging"
     [ "$identity" = "-" ] || run codesign --sign "$identity" --timestamp ${keychain_args[@]+"${keychain_args[@]}"} "$output/$dmg_name"
     notarize "$output/$dmg_name" "${notary_args[@]}"
