@@ -603,8 +603,9 @@ limits. The runtime build keeps the original `TMPDIR` so its rustup lock still c
 NativeHost probes event delivery with an independent CoreServices stream before its two FSEvents
 integration tests. If the environment delivers no events, Swift Testing skips those tests with a
 visible reason; polling, scripted-source and coalescing tests still run, including socket reconnects
-with a scripted source. A successful stream start alone does not establish delivery: the persistent
-runners have returned success without callbacks
+with a scripted source. Git's FSEvents repository watcher test uses a copy of the same probe. A
+successful stream start alone does not establish delivery: the persistent runners have returned
+success without callbacks
 under `/tmp`, the macOS user temp directory, `RUNNER_TEMP` or the workspace, all on the same APFS volume.
 Tests' remaining home-directory probes and preference domains use UUIDs. Hosted jobs restore their
 caches, and install nothing beyond
