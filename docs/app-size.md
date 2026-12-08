@@ -17,7 +17,7 @@ noticed while there is still room to choose what to cut.
 | --- | --- | --- |
 | Download, update archive | 35 MB | 31.94 MB, public v0.2.0-beta.14 repacked as `.tar.xz` (2026-10-26) |
 | Download, first-install ZIP | 50 MB | 47.25 MB, public v0.2.0-beta.14 |
-| Download, disk image | 51 MB | unchanged in this change |
+| Download, disk image | 43 MB | 38.19 to 38.60 MB, public v0.2.0-beta.39 repacked as ULMO (2026-12-09) |
 | Installed app | 122 MB | 116.8 MB, public v0.2.0-beta.14 |
 | App binary (`Contents/MacOS/Native`) | 70 MB | 59.3 MB, public v0.2.0-beta.14 |
 | Script runtime (`Contents/Helpers/native-script-runtime`) | 42 MB | 41.4 MB |
@@ -35,6 +35,15 @@ build them, and such an app looks 12 to 40 MB smaller than what ships.
   dry runs included, and stops before publishing when they're over.
 
 Raise a budget only with the reason written here, in the same change.
+
+2026-12-09: the disk image moves from LZFSE (ULFO) to LZMA (ULMO) and its budget drops from 51 MB
+to 43 MB. With the app unchanged (119.5 MB installed, 48.8 MB first-install ZIP, 33.0 MB update
+archive in every run), CI measured the LZFSE image at 49.8 to 51.5 MB between November 4 and
+December 8, so it failed Beta (run 48133252536, 51.3 MB) and Nightly (run 48140696168, 51.5 MB)
+at a commit that changed no app code. Packed from the public v0.2.0-beta.39 app the way
+`release.sh` packs it, the image is 49.83 MB as ULFO and 38.19 to 38.60 MB as ULMO across runs. The new budget sits
+about 10% above that, with room for the variation. The image is still signed, notarized and
+stapled, and it isn't published (`docs/releasing.md`, "Release asset inventory").
 
 2026-11-02: under Brayden's standing approval ("bump the allowed size for now, we will go back and decrease
 it another day"), the installed-app budget rises from 120 MB to 122 MB. Nightly on main measured 120.0 MB
