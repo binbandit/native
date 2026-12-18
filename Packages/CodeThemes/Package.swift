@@ -12,7 +12,7 @@ let package = Package(
     ],
     // Written out in full, not built from a list, so Dependabot can read and bump each pin.
     dependencies: [
-        .package(url: "https://github.com/tree-sitter/swift-tree-sitter", exact: "0.25.0"),
+        .package(url: "https://github.com/tree-sitter/swift-tree-sitter", exact: "0.10.0"),
         // SwiftTreeSitter accepts any 0.25.x runtime; pinning it keeps every build on the same one.
         .package(url: "https://github.com/tree-sitter/tree-sitter", exact: "0.25.10"),
         // Grammars, each pinned to an upstream release (docs/decisions.md, "Tree-sitter for
