@@ -1,5 +1,5 @@
 {
-  "originHash" : "d4dfbb752ee3f532970d1fdd7ec64947d4474b95935617c0bcf3801ed04b0fa0",
+  "originHash" : "4c059fcdbec35c0f68cd029612a8c1ceb7618da3b0e3c27c7e4ae0ec8f6daa2a",
   "pins" : [
     {
       "identity" : "swift-tree-sitter",
@@ -123,8 +123,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/alex-pinkus/tree-sitter-swift",
       "state" : {
-        "revision" : "82bb3a533e0801fd2bbaa11dc49676e10bf41948",
-        "version" : "0.7.4-with-generated-files"
+        "revision" : "e7b65eeb55258f819729afed53c48e3075c0b21d",
+        "version" : "0.7.6-with-generated-files"
       }
     },
     {
@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
       "state" : {
-        "revision" : "b733d3f5f5005890f324333dd57e1f0badec5c87",
-        "version" : "0.7.0"
+        "revision" : "9632edc32eb86966a482fcb3c9a7f4bb78ae0ddb",
+        "version" : "0.7.1"
       }
     }
   ],
